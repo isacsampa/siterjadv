@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artigos | JR Advocacia</title>
+  <meta name="description" content="Artigos e insights jurídicos do Escritório JR Advocacia. Conhecimento sobre Direito Criminal, Cível, Previdenciário e Digital para proteger seus direitos." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://lh3.googleusercontent.com" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preload" as="style"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;700&display=swap"
+    onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;700&display=swap" /></noscript>
+  <link rel="preload" as="style"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+    onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" /></noscript>
+  <style>
+    /* ── Estilos específicos da página de artigos ── */
+    .insights-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4rem;
+    }
+    @media (min-width: 1024px) {
+      .insights-layout { grid-template-columns: 2fr 1fr; }
+    }
+
+    .search-bar {
+      background-color: var(--color-surface-low);
+      padding: 0.5rem;
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 4rem;
+    }
+    @media (min-width: 768px) {
+      .search-bar { flex-direction: row; align-items: center; }
+    }
+
+    .search-input-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding: 0 1rem;
+      background-color: var(--color-surface);
+      border-bottom: 2px solid var(--color-outline-variant);
+      transition: border-color var(--transition-base);
+    }
+    .search-input-wrap:focus-within { border-color: var(--color-primary); }
+
+    .search-icon { color: var(--color-outline); margin-right: 0.75rem; }
+
+    .search-input {
+      background: transparent;
+      border: none;
+      outline: none;
+      width: 100%;
+      padding: 1rem 0;
+      color: var(--color-on-surface);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+    }
+    .search-input::placeholder { color: var(--color-outline); }
+
+    .featured-article { margin-bottom: 5rem; }
+
+    .featured-article-media {
+      position: relative;
+      aspect-ratio: 16/9;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background-color: var(--color-surface-container);
+      margin-bottom: 2rem;
+    }
+
+    .featured-article-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%);
+      opacity: 0.8;
+      transition: filter var(--transition-image), transform var(--transition-image), opacity var(--transition-image);
+    }
+    .featured-article:hover .featured-article-media img {
+      filter: grayscale(0);
+      transform: scale(1.04);
+      opacity: 1;
+    }
+
+    .featured-badge {
+      position: absolute;
+      top: 1.5rem;
+      left: 1.5rem;
+      background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dim));
+      color: var(--color-on-primary);
+      padding: 0.25rem 1rem;
+      font-size: 0.625rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .article-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-outline);
+    }
+
+    .article-meta-dot {
+      width: 4px;
+      height: 4px;
+      background: var(--color-primary);
+      border-radius: var(--radius-full);
+    }
+
+    .featured-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 700;
+      color: var(--color-on-surface);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+      transition: color var(--transition-base);
+    }
+    .featured-article:hover .featured-title { color: var(--color-primary); }
+
+    .featured-excerpt {
+      color: var(--color-on-surface-variant);
+      font-size: 1.1rem;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .sub-articles {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      margin-bottom: 5rem;
+    }
+    @media (min-width: 640px) {
+      .sub-articles { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .sub-article {}
+
+    .sub-article-media {
+      aspect-ratio: 4/5;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background-color: var(--color-surface-container);
+      margin-bottom: 1.5rem;
+    }
+    .sub-article-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%);
+      opacity: 0.7;
+      transition: filter var(--transition-image), transform var(--transition-image);
+    }
+    .sub-article:hover .sub-article-media img {
+      filter: grayscale(0);
+      transform: scale(1.04);
+    }
+
+    .sub-article-title {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--color-on-surface);
+      margin-bottom: 0.75rem;
+      transition: color var(--transition-base);
+    }
+    .sub-article:hover .sub-article-title { color: var(--color-primary); }
+
+    .sub-article-excerpt {
+      font-size: 0.875rem;
+      color: var(--color-on-surface-variant);
+      line-height: 1.7;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .sub-article--offset { padding-top: 3rem; }
+
+    /* Sidebar */
+    .sidebar { display: flex; flex-direction: column; gap: 4rem; }
+
+    .newsletter-card {
+      background-color: var(--color-surface-low);
+      border-top: 2px solid var(--color-primary);
+      padding: 2rem;
+    }
+
+    .newsletter-title {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--color-on-surface);
+      margin-bottom: 1rem;
+    }
+
+    .newsletter-text {
+      font-size: 0.875rem;
+      color: var(--color-on-surface-variant);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .newsletter-input {
+      width: 100%;
+      background-color: var(--color-surface);
+      border: none;
+      border-bottom: 2px solid var(--color-outline-variant);
+      padding: 1rem 0;
+      color: var(--color-on-surface);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      margin-bottom: 1rem;
+      transition: border-color var(--transition-base);
+    }
+    .newsletter-input:focus { outline: none; border-color: var(--color-primary); }
+    .newsletter-input::placeholder { color: var(--color-outline); }
+
+    .newsletter-submit {
+      width: 100%;
+      padding: 1rem;
+      background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dim));
+      color: var(--color-on-primary);
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      font-family: var(--font-body);
+      border: none;
+      cursor: pointer;
+      transition: opacity var(--transition-base);
+    }
+    .newsletter-submit:hover { opacity: 0.9; }
+
+    .most-read-title {
+      font-size: 0.7rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--color-primary);
+      margin-bottom: 2rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid rgba(77, 70, 57, 0.3);
+    }
+
+    .most-read-list { display: flex; flex-direction: column; gap: 2rem; }
+
+    .most-read-item { display: flex; gap: 1rem; cursor: pointer; }
+
+    .most-read-num {
+      font-family: var(--font-serif);
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: rgba(77, 70, 57, 0.3);
+      transition: color var(--transition-base);
+      line-height: 1;
+    }
+    .most-read-item:hover .most-read-num { color: var(--color-primary); }
+
+    .most-read-headline {
+      font-weight: 700;
+      color: var(--color-on-surface);
+      line-height: 1.4;
+      margin-bottom: 0.25rem;
+      transition: color var(--transition-base);
+    }
+    .most-read-item:hover .most-read-headline { color: var(--color-primary-dim); }
+
+    .most-read-cat {
+      font-size: 0.625rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-outline);
+    }
+
+    .author-card {
+      border: 1px solid rgba(77, 70, 57, 0.2);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+    }
+
+    .author-avatar {
+      width: 6rem;
+      height: 6rem;
+      border-radius: var(--radius-full);
+      object-fit: cover;
+      filter: grayscale(100%);
+      border: 2px solid rgba(232, 193, 119, 0.3);
+      padding: 0.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .author-name {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--color-on-surface);
+      margin-bottom: 0.75rem;
+    }
+
+    .author-bio {
+      font-size: 0.875rem;
+      color: var(--color-on-surface-variant);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══ NAVEGAÇÃO ═══ -->
+  <nav class="site-nav" id="main-nav" aria-label="Navegação principal">
+    <div class="nav-inner">
+      <div class="nav-logo">JR ADVOCACIA</div>
+      <div class="nav-links">
+        <a class="nav-link" href="index.html">Início</a>
+        <a class="nav-link" href="institucional.html">Institucional</a>
+        <a class="nav-link" href="areas-de-atuacao.html">Áreas de Atuação</a>
+        <a class="nav-link nav-link--active" href="insights.html">Artigos</a>
+        <a class="nav-link" href="contato.html">Contato</a>
+      </div>
+      <a class="nav-cta" href="contato.html">Agendar Consulta</a>
+      <button class="nav-toggle" id="mobile-menu-btn" aria-expanded="false" aria-label="Abrir menu">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══ MENU MOBILE ═══ -->
+  <div class="mobile-menu" id="mobile-menu-panel" role="navigation" aria-label="Menu mobile">
+    <ul class="mobile-menu-list">
+      <li><a class="mobile-link" href="index.html">Início</a></li>
+      <li><a class="mobile-link" href="institucional.html">Institucional</a></li>
+      <li><a class="mobile-link" href="areas-de-atuacao.html">Áreas de Atuação</a></li>
+      <li><a class="mobile-link mobile-link--active" href="insights.html">Artigos</a></li>
+      <li><a class="mobile-link" href="contato.html">Contato</a></li>
+      <li class="mobile-cta-wrap">
+        <a class="mobile-cta" href="contato.html">Agendar Consulta</a>
+      </li>
+    </ul>
+  </div>
+
+  <main>
+
+    <!-- ═══ HERO ARTIGOS ═══ -->
+    <section class="section" style="padding-top:10rem;">
+      <div class="container">
+        <div style="display:grid;grid-template-columns:1fr;gap:2rem;margin-bottom:0;" class="observe-me">
+          <div>
+            <span class="section-badge">Conhecimento e Autoridade</span>
+            <h1 class="hero-title" style="font-family:var(--font-serif);">
+              Insights Jurídicos: Informação de Valor para sua
+              <span style="color:var(--color-primary);font-style:italic;">Proteção.</span>
+            </h1>
+          </div>
+          <div style="border-bottom:1px solid rgba(77,70,57,0.3);padding-bottom:1.5rem;max-width:32rem;">
+            <p style="color:var(--color-on-surface-variant);line-height:1.7;">Análises profundas sobre o cenário jurídico contemporâneo, focadas em garantir transparência e segurança para nossos clientes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ BUSCA E FILTROS ═══ -->
+    <section class="section section--compact">
+      <div class="container">
+        <div class="search-bar">
+          <div class="search-input-wrap">
+            <span class="material-symbols-outlined search-icon">search</span>
+            <input class="search-input" type="text" id="search-input" placeholder="O que você procura?" aria-label="Buscar artigos" />
+          </div>
+          <div class="filter-bar no-scrollbar" style="margin-bottom:0;padding:0 1rem;">
+            <button class="filter-btn active-filter" data-filter="todos">Todos</button>
+            <button class="filter-btn" data-filter="criminal">Criminal</button>
+            <button class="filter-btn" data-filter="civel">Cível</button>
+            <button class="filter-btn" data-filter="previdenciario">Previdenciário</button>
+          </div>
+        </div>
+
+        <!-- Layout Editorial -->
+        <div class="insights-layout">
+
+          <!-- Feed de Artigos -->
+          <section aria-label="Feed de artigos">
+
+            <!-- Artigo em Destaque -->
+            <article class="featured-article observe-me">
+              <div class="featured-article-media">
+                <img
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEroYp9-EGuxg5EOOXzqhSOSHReTo69YOwLVAHLkDz3OmRfJWL0Q1VHcU2oaGL9fP3q8XltyhnhmhUty8tetPbASUxAPKB5UcrVf5u_1tvBHTTh-05VcglqOaoblGz56BpzRmXP-GTCvUL0bF6nm_TCKAlByeAkpNBmtvVqxFzxfTeHktIaywf8z6IbO45sGr9hKX2pBAyHBeBwu6jDLRE3oLy1MddZdKUlsAp5-RDWXzbQ_HVWJbmaEcuf3O48NMsGPDarkLwoJ8"
+                  alt="Escritório de luxo com iluminação dramática" loading="lazy" decoding="async" />
+                <div class="featured-badge">Destaque</div>
+              </div>
+              <div class="article-meta-row">
+                <span>Criminal</span>
+                <div class="article-meta-dot"></div>
+                <span>15 Jan 2024</span>
+              </div>
+              <h2 class="featured-title">Violência Doméstica: Guia Completo sobre Direitos e Proteção</h2>
+              <p class="featured-excerpt">Entenda os mecanismos legais da Lei Maria da Penha e como o suporte especializado pode garantir a integridade e dignidade das vítimas em momentos críticos.</p>
+              <a class="link-gold" href="#">
+                Ler Artigo Completo <span class="material-symbols-outlined">arrow_right_alt</span>
+              </a>
+            </article>
+
+            <!-- Artigos Secundários -->
+            <div class="sub-articles observe-me">
+              <article class="sub-article">
+                <div class="sub-article-media">
+                  <img
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3jp6k2jruZr3AHL7d_BHqrtFPBmIEs6cvBQztrZ-OFxU50zsToHGIAy_8VhqpxK1KK4PhoatYN7RZah94dh3S8HwVktpq-nn9brmusVsjdOhOWvcVao_EBl6-jqI_uQcyxiqUQFmAsBmC6Oout3iE6RHsCSQHFkhveSJnNQZkGnkAghGe9_DftfAyPufGn-mbyd_Sxgp3oBGwkLvwAoizkp_692q0Fh1607aJYMcNZIrqFVY7U2v4BY9B8prvJzi7ZhTVHJRTmfw"
+                    alt="Algemas sobre mesa jurídica" loading="lazy" decoding="async" />
+                </div>
+                <div class="article-meta-row">
+                  <span>Criminal</span>
+                  <span>8 min de leitura</span>
+                </div>
+                <h3 class="sub-article-title">Prisão em Flagrante: Primeiros Passos e Direitos Fundamentais</h3>
+                <p class="sub-article-excerpt">A importância da assistência jurídica imediata para garantir a legalidade do procedimento e a liberdade.</p>
+              </article>
+
+              <article class="sub-article sub-article--offset">
+                <div class="sub-article-media">
+                  <img
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2Foe8WrDy7Qbzj_5BF0cF0uCweMagRFtWl_XbcwESM6L4pdqB67aDXJQA1CgYltyo817093xG-Jsey2xTK7KCwN7e1jmbkNNghkiZU8YequSchqEqM5CxV2-GCzMcQP-7QjA5pncLtHfpfb7fAAOlrYqGB3v5x2rYeunrgVzru_diMCzC3h_wjFUQ_HkA09-HxpmfHYxFpWExd-kwXowjOjIx_aKhcPZzTmxgz7z2g_JcgcgN8Ek9fCRAIOXTNoZokPmoSi_YY8E"
+                    alt="Documentos previdenciários" loading="lazy" decoding="async" />
+                </div>
+                <div class="article-meta-row">
+                  <span>Previdenciário</span>
+                  <span>12 min de leitura</span>
+                </div>
+                <h3 class="sub-article-title">Aposentadoria em 2025: O que muda com as novas regras?</h3>
+                <p class="sub-article-excerpt">Planeje seu futuro com base nas atualizações mais recentes do INSS e transições legislativas.</p>
+              </article>
+            </div>
+
+          </section>
+
+          <!-- Sidebar -->
+          <aside class="sidebar" aria-label="Conteúdo relacionado">
+
+            <!-- Newsletter -->
+            <div class="newsletter-card observe-me">
+              <h4 class="newsletter-title">Radar Jurídico</h4>
+              <p class="newsletter-text">Receba mensalmente nossa curadoria de notícias, artigos e análises sobre o mundo jurídico diretamente em seu e-mail.</p>
+              <form aria-label="Inscrição no Radar Jurídico">
+                <input class="newsletter-input" type="email" placeholder="Seu melhor e-mail" aria-label="E-mail para inscrição" required />
+                <button class="newsletter-submit" type="submit">Inscrever-se Agora</button>
+              </form>
+            </div>
+
+            <!-- Mais Lidos -->
+            <div class="observe-me">
+              <h4 class="most-read-title">Artigos Mais Lidos</h4>
+              <ul class="most-read-list">
+                <li class="most-read-item">
+                  <span class="most-read-num">01</span>
+                  <div>
+                    <h5 class="most-read-headline">Holding Familiar: Vantagens e Riscos</h5>
+                    <span class="most-read-cat">Patrimonial</span>
+                  </div>
+                </li>
+                <li class="most-read-item">
+                  <span class="most-read-num">02</span>
+                  <div>
+                    <h5 class="most-read-headline">LGPD na Prática: Compliance para Empresas</h5>
+                    <span class="most-read-cat">Digital</span>
+                  </div>
+                </li>
+                <li class="most-read-item">
+                  <span class="most-read-num">03</span>
+                  <div>
+                    <h5 class="most-read-headline">Contratos Digitais: Validade Jurídica</h5>
+                    <span class="most-read-cat">Cível</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Autor -->
+            <div class="author-card observe-me">
+              <img class="author-avatar"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAs7SglYqc5sLhwPeWRHA4E6i8jBXbIGOjbTEB5U4YyXrmpV-bjvHXeJaC05xwQuXM3wL2URIBhg45exZZU4KnsEPdG0hbhF_VMaV5E3Wfen-D-_mo-Zlr5KJBWW4uVHfIJz2w6U3YNprM2a1F5ti--7F0M36aMuv1yMfg5L9IstBKR6nNJ_XQaitGKVHQ4aNTjlr__u_r8joyBIUoHVBJKd4RIHNzMrhuTTjTQAl-CupFAHV2JtjdBnNLBgopimOTy-Z5xgquSKGk"
+                alt="Dr. Junior Rego" loading="lazy" decoding="async" />
+              <h4 class="author-name">Dr. Junior Rego</h4>
+              <p class="author-bio">Especialista em Direito Criminal e Compliance, com mais de 15 anos de atuação dedicados à defesa da soberania individual e empresarial.</p>
+              <a class="link-arrow" href="institucional.html">
+                Ver Perfil Completo <span class="material-symbols-outlined">arrow_forward</span>
+              </a>
+            </div>
+
+          </aside>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">JR ADVOCACIA</div>
+        <p class="footer-tagline">Referência em defesa jurídica estratégica, pautada na ética, rigor técnico e excelência no atendimento personalizado.</p>
+        <div class="footer-socials">
+          <a class="footer-social-link" href="#" aria-label="Compartilhar"><span class="material-symbols-outlined">share</span></a>
+          <a class="footer-social-link" href="#" aria-label="Instagram"><span class="material-symbols-outlined">camera</span></a>
+          <a class="footer-social-link" href="#" aria-label="WhatsApp"><span class="material-symbols-outlined">chat</span></a>
+        </div>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4 class="footer-col-title">Links Úteis</h4>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="institucional.html">Institucional</a></li>
+            <li><a class="footer-link" href="areas-de-atuacao.html">Áreas de Atuação</a></li>
+            <li><a class="footer-link" href="insights.html">Artigos</a></li>
+            <li><a class="footer-link" href="contato.html">Contato</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title">Jurídico</h4>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="#">Termos de Uso</a></li>
+            <li><a class="footer-link" href="#">Privacidade</a></li>
+            <li><a class="footer-link" href="#">Compliance</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-col-title">Onde Estamos</h4>
+        <div class="footer-contact">
+          <div class="footer-contact-item">
+            <span class="material-symbols-outlined footer-contact-icon">location_on</span>
+            <p>R. Leonardo das Dores, 177<br />Centro, Esperantina - PI</p>
+          </div>
+          <div class="footer-contact-item">
+            <span class="material-symbols-outlined footer-contact-icon">call</span>
+            <p>(86) 99999-0000</p>
+          </div>
+          <div class="footer-contact-item">
+            <span class="material-symbols-outlined footer-contact-icon">mail</span>
+            <p>contato@jrrego.adv.br</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copyright">© 2024 Escritório JR Advocacia. Dr. Junior Rego. Todos os direitos reservados.</p>
+      <span class="footer-oab-badge">OAB/PI</span>
+    </div>
+  </footer>
+
+  <!-- ═══ FLOATING CTA ═══ -->
+  <div class="floating-cta">
+    <a class="floating-cta-link" href="contato.html" aria-label="Falar com especialista">
+      <span class="material-symbols-outlined">chat</span>
+      <span>Falar com Especialista</span>
+    </a>
+  </div>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
